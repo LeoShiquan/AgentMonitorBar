@@ -34,11 +34,13 @@
 
 ## 快速安装
 
-### 环境要求
+### 环境要求与兼容版本
 
 - **macOS 13.0+**（Apple Silicon / Intel 均可）
 - **Xcode Command Line Tools**（含 Swift 6 / `swiftc`）
 - **Python 3.9+**（系统自带或 Homebrew 均可，**零第三方 pip 依赖**）
+- **Antigravity**：已在 **Antigravity Desktop `2.41.1`**（配合 `agy` CLI `1.5.31`）验证通过；兼容使用相同本地数据库与 `/c/<id>` 路由结构的 **2.x 系列**（依赖 `~/.gemini/antigravity/conversation_summaries.db`、`conversations/*.db`、`annotations/*.pb` 与 `brain/*/transcript.jsonl`）。
+- **Codex**：支持监控本机 `~/.codex/` 的桌面端与 CLI 主会话（实时进度、待确认审批、未读完成标记）；点击 Codex 会话会优先切到 Codex 桌面端前台，或在本地 HUD 监控大屏直接展开该条会话的完整对话与日志抽屉。
 
 ### 一键编译、测试并安装到 `/Applications`
 

@@ -34,11 +34,13 @@ When running multiple **Codex** and **Antigravity** sessions across different pr
 
 ## Quick Start
 
-### Requirements
+### Requirements & Compatibility
 
 - **macOS 13.0+** (Apple Silicon or Intel)
 - **Xcode Command Line Tools** (`swiftc` / Swift 6)
 - **Python 3.9+** (standard library only — **zero pip dependencies**)
+- **Antigravity**: Verified on **Antigravity Desktop `2.41.1`** (with `agy` CLI `1.5.31`); compatible with **2.x releases** sharing the local SQLite/protobuf schema (`~/.gemini/antigravity/conversation_summaries.db`, `conversations/*.db`, `annotations/*.pb`, and `brain/*/transcript.jsonl`) and `/c/<id>` routing.
+- **Codex**: Monitors local Codex desktop and CLI sessions under `~/.codex/` (live progress, approval alerts, unread completion badges); clicking a Codex session activates the Codex desktop app when running or opens the full session drawer in the bundled local HUD dashboard.
 
 ### Build, Test & Install
 
