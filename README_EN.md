@@ -20,6 +20,16 @@ When running multiple **Codex** and **Antigravity** sessions across different pr
 
 ## Screenshots
 
+### One-Click Jump Demo
+
+<p align="center">
+  <a href="docs/images/demo-one-click-jump.mp4">
+    <img src="docs/images/demo-one-click-jump.gif" width="760" alt="Agent MonitorBar one-click cross-project jump and approval demo">
+  </a>
+</p>
+
+> Click the preview to view the full 60fps video ([demo-one-click-jump.mp4](docs/images/demo-one-click-jump.mp4)).
+
 | Active Sessions, Approval Alert & Unread Completions | Completed History with Unread Indicators |
 | :---: | :---: |
 | <img src="docs/images/01-running-and-unread.png" width="380" alt="Running and unread sessions"> | <img src="docs/images/02-completed-unread.png" width="380" alt="Completed history with unread badges"> |

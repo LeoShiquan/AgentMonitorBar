@@ -20,6 +20,16 @@
 
 ## 界面预览
 
+### 一键跨项目跳转演示
+
+<p align="center">
+  <a href="docs/images/demo-one-click-jump.mp4">
+    <img src="docs/images/demo-one-click-jump.gif" width="760" alt="Agent MonitorBar 一键跨项目跳转与审批闭环演示">
+  </a>
+</p>
+
+> 点击演示图可查看 60fps 原画视频（[demo-one-click-jump.mp4](docs/images/demo-one-click-jump.mp4)）。
+
 | 执行中 + 待确认 + 刚完成未读 | 全部完成后：未读红点与最近 10 条历史 |
 | :---: | :---: |
 | <img src="docs/images/01-running-and-unread.png" width="380" alt="执行中与未读状态"> | <img src="docs/images/02-completed-unread.png" width="380" alt="历史对话与未读红点"> |
