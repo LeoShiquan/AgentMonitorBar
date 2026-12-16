@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent MonitorBar · 本地智能体监控大屏</title>
+  <link rel="stylesheet" href="style.css">
+  <script nonce="__KEY__">window.VIEWER_KEY="__KEY__";</script>
+  <script src="app.js" defer></script>
+</head>
+<body data-studio-page="monitor">
+<a class="skip" href="#conversation">跳到对话内容</a>
+
+<div class="hud-wall" id="hudWall">
+  <header class="hud-top">
+    <section class="hero-core" aria-label="集群总览">
+      <div class="core-ring-wrap" aria-hidden="true">
+        <svg viewBox="0 0 130 130">
+          <defs>
+            <linearGradient id="hudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f2fe"/>
+              <stop offset="50%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="65" cy="65" r="54"/>
+          <circle class="ring-dash" cx="65" cy="65" r="46"/>
+          <circle id="heroRingFill" class="ring-fill" cx="65" cy="65" r="54" stroke="url(#hudGrad)" stroke-dasharray="339.29" stroke-dashoffset="85"/>
+        </svg>
+        <div class="core-ring-center">
+          <div class="core-pct"><span id="heroAvgPct">0</span><span class="unit">%</span></div>
+          <span class="core-lbl">集群总进度</span>
+        </div>
+      </div>
+
+      <div class="core-stats">
+        <div class="core-title-row">
+          <div>
+            <div class="hud-eyebrow">
+              <span class="live-beacon" aria-hidden="true"></span>
+              <span>AGENT MONITORBAR · 本地多智能体监控大屏</span>
+            </div>
+            <h1 class="hud-heading">Agent MonitorBar · 实时任务墙</h1>
+          </div>
+          <div class="hud-actions">
+            <div id="connection" class="connection" role="status"><span class="dot"></span><span id="connectionText">正在连接本地记录…</span></div>
+            <button id="demoModeBtn" type="button" class="hud-ctrl-btn">⚡ 满载演示</button>
+            <button id="stop" type="button" class="hud-ctrl-btn">暂停监控</button>
+            <button id="toggleInspectorBtn" type="button" class="hud-ctrl-btn primary">对话与日志抽屉</button>
+          </div>
+        </div>
+        <div class="core-numbers">
+          <div class="core-num-item">
+            <span class="num cyan" id="heroActiveCount">0</span>
+            <span class="lbl">并发执行中</span>
+          </div>
+          <div class="core-num-item">
+            <span class="num green" id="heroDoneCount">0</span>
+            <span class="lbl">近期已完成</span>
+          </div>
+          <div class="core-num-item">
+            <span class="num amber" id="heroWarnCount">0</span>
+            <span class="lbl">待确认 / 异常</span>
+          </div>
+          <div class="core-num-item">
+            <span class="num indigo num-duration" id="heroDurationText">0秒</span>
+            <span class="lbl" id="heroDurationLabel">任务执行时长</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="engine-panel" aria-label="引擎遥测与筛选">
+      <div class="engine-meters">
+        <div class="engine-stat agy">
+          <div>
+            <div class="e-name"><span class="engine-dot agy"></span>✦ AGY 智能体</div>
+            <div class="e-count" id="countAgy">0</div>
+            <div class="e-sub">Antigravity 会话</div>
+          </div>
+          <div class="bar-meter agy-bars" aria-hidden="true">
+            <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span><span class="b5"></span>
+          </div>
+        </div>
+        <div class="engine-stat codex">
+          <div>
+            <div class="e-name"><span class="engine-dot codex"></span>⌘ CODEX 引擎</div>
+            <div class="e-count" id="countCodex">0</div>
+            <div class="e-sub">Codex 本地会话</div>
+          </div>
+          <div class="bar-meter codex-bars" aria-hidden="true">
+            <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span><span class="b5"></span>
+          </div>
+        </div>
+        <div class="engine-stat pipe">
+          <div>
+            <div class="e-name"><span class="engine-dot pipe"></span>🟣 CLAUDE 派活</div>
+            <div class="e-count" id="countClaude">0</div>
+            <div class="e-sub">已确认来源</div>
+          </div>
+          <div class="bar-meter pipe-bars" aria-hidden="true">
+            <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span><span class="b5"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-strip">
+        <div class="pill-group" id="engineFilterGroup" role="group" aria-label="引擎筛选">
+          <button type="button" class="pill active" data-engine="all">全部引擎</button>
+          <button type="button" class="pill" data-engine="agy">✦ AGY</button>
+          <button type="button" class="pill" data-engine="codex">⌘ Codex</button>
+        </div>
+        <div class="pill-group" id="roleFilterGroup" role="group" aria-label="任务角色筛选">
+          <button type="button" class="pill active" data-role="all">全部角色</button>
+          <button type="button" class="pill" data-role="架构师">🛠️ 架构师</button>
+          <button type="button" class="pill" data-role="调研员">🔍 调研员</button>
+          <button type="button" class="pill" data-role="视觉师">🎨 视觉师</button>
+          <button type="button" class="pill" data-role="测试员">🧪 测试员</button>
+          <button type="button" class="pill" data-role="文档员">📝 文档员</button>
+        </div>
+        <div class="hud-search-wrap">
+          <label class="search-label sr-only" for="search">搜索会话</label>
+          <input id="search" type="search" placeholder="搜索任务、模型或工作目录…" autocomplete="off">
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <section class="pod-section" aria-label="任务驾驶舱矩阵">
+    <div id="podGrid" class="pod-grid"></div>
+  </section>
+
+  <footer class="completed-strip" id="completedStrip" aria-label="近期完成归档"></footer>
+</div>
+
+<div class="shell" id="monitor-workspace" hidden>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><div><strong>Agent MonitorBar</strong><span class="subtitle">实时会话列表</span></div></div>
+    <p class="intro">全部运行中任务，以及最近非运行记录。</p>
+    <div class="scope source-filter" role="group" aria-label="调用来源"><button id="allScope" aria-pressed="true">全部会话</button><button id="claudeScope" aria-pressed="false">Claude 派活</button></div>
+    <div class="scope status-filter" role="group" aria-label="运行状态"><button id="allStatus" aria-pressed="true">全部</button><button id="runningStatus" aria-pressed="false">正在运行</button><button id="completedStatus" aria-pressed="false">最近记录</button></div>
+    <div class="list-heading"><span>会话记录</span><span id="sessionCount">0</span></div>
+    <nav id="sessions" aria-label="会话记录"></nav>
+    <p id="emptyList" class="empty-list" hidden>还没有找到会话。新会话保存后会自动出现。</p>
+  </aside>
+  <div id="session-resizer" class="session-resizer" role="separator" tabindex="0" aria-label="调整会话栏宽度" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="520" aria-valuenow="300"></div>
+  <main>
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">LIVE CONVERSATION</div>
+        <h1 id="title">等待 Agent 会话</h1>
+        <div id="meta" class="meta">选择任意任务舱查看完整对话与工具记录。</div>
+        <p id="stopAgentReason" class="control-hint" hidden></p>
+      </div>
+      <div class="topbar-actions">
+        <div class="topbar-btn-row">
+          <span id="status" class="status">等待记录</span>
+          <button id="closeInspectorBtn" type="button" class="back-wall-btn">← 返回大屏监控墙</button>
+        </div>
+        <button id="stopAgent" class="stop-agent" aria-describedby="stopAgentReason" hidden>停止当前 Agent</button>
+      </div>
+    </header>
+    <div id="notice" role="status" class="notice" hidden></div>
+    <div class="toolbar">
+      <div class="tabs" role="group" aria-label="内容视图">
+        <button id="messagesTab" aria-pressed="true">对话 <span id="messageCount">0</span></button>
+        <button id="activityTab" aria-pressed="false">执行进度 <span id="activityCount">0</span></button>
+        <button id="skillGraphTab" aria-pressed="false" hidden>技能图谱 <span id="skillGraphCount">DAG</span></button>
+      </div>
+      <button id="focus-reading" type="button" aria-pressed="false">专注正文</button>
+      <label class="follow"><input type="checkbox" id="follow" checked>跟随最新内容</label>
+    </div>
+    <details class="reading-settings">
+      <summary>阅读布局</summary>
+      <label for="session-width">会话栏宽度</label>
+      <input id="session-width" type="range" min="220" max="520" step="10" value="300">
+      <span id="session-width-value">300 px</span>
+      <button id="reading-reset" type="button">恢复默认布局</button>
+    </details>
+    <div id="pageControls" class="page-controls" aria-label="记录分页">
+      <button id="olderPage" disabled>更早记录</button>
+      <span id="pageStatus" role="status">最新一页</span>
+      <button id="newerPage" disabled>较新记录</button>
+      <button id="latestPage" disabled>返回最新</button>
+    </div>
+    <div class="stream" id="stream">
+      <section id="conversation" aria-label="对话内容" tabindex="-1"></section>
+      <section id="activity" aria-label="执行进度" hidden></section>
+      <section id="skillGraphPane" class="sg-pane" aria-label="技能图谱与步骤追踪" hidden></section>
+      <div id="emptyConversation" class="empty-state">
+        <div class="empty-symbol" aria-hidden="true">↗</div>
+        <h2>这里会显示实时对话</h2>
+        <p>点击大屏任意任务舱或左侧会话，查看任务指令、回复与工具执行详情。</p>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <span id="updated">等待本地记录</span>
+      <span id="new-content" role="status" aria-live="polite" hidden></span>
+      <button id="jump">跳到最新 ↓</button>
+    </div>
+  </main>
+</div>
+
+<dialog id="stopAgentDialog" aria-labelledby="stopAgentHeading" aria-describedby="stopAgentDescription">
+  <h2 id="stopAgentHeading">停止这个 Agent？</h2>
+  <p id="stopAgentTitle"></p>
+  <p id="stopAgentDescription">停止后，该 Agent 将不再继续工作。已经完成的文件修改会保留。</p>
+  <div class="dialog-actions">
+    <form method="dialog"><button>取消</button></form>
+    <button id="confirmStopAgent" class="stop-agent">确认停止</button>
+  </div>
+</dialog>
+<dialog id="detailDialog" aria-labelledby="detailHeading">
+  <h2 id="detailHeading">记录正文</h2>
+  <pre id="detailText" tabindex="0"></pre>
+  <p id="detailStatus" role="status"></p>
+  <div class="dialog-actions">
+    <button id="detailPrevious" disabled>上一段</button>
+    <button id="detailNext" disabled>下一段</button>
+    <form method="dialog"><button>关闭</button></form>
+  </div>
+</dialog>
+</body>
+</html>
