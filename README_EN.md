@@ -34,6 +34,20 @@ When running multiple **Codex** and **Antigravity** sessions across different pr
 
 ## Quick Start
 
+### Option 1: Direct Download (Recommended for Apple Silicon M1–M4 Macs)
+
+No `git clone`, Xcode, or Swift toolchain required:
+
+1. Download `Agent-MonitorBar-v1.0.0-macos-arm64.zip` from [Releases](https://github.com/LeoShiquan/AgentMonitorBar/releases/latest) and unzip it.
+2. Drag `Agent MonitorBar.app` into `/Applications`.
+3. Because this open-source build is ad-hoc signed (not notarized with a paid Apple Developer account), clear the macOS quarantine attribute once before opening:
+
+```bash
+xattr -cr "/Applications/Agent MonitorBar.app"
+```
+
+### Option 2: Build & Install from Source (Apple Silicon & Intel Macs)
+
 ### Requirements & Compatibility
 
 - **macOS 13.0+** (Apple Silicon or Intel)

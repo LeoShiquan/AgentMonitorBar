@@ -34,6 +34,20 @@
 
 ## 快速安装
 
+### 方式一：直接下载预编译包（推荐，Apple Silicon M1–M4 Mac）
+
+不需要 `git clone`，也不需要装 Xcode 或 Swift：
+
+1. 前往 [Releases](https://github.com/LeoShiquan/AgentMonitorBar/releases/latest) 下载 `Agent-MonitorBar-v1.0.0-macos-arm64.zip` 并解压；
+2. 将 `Agent MonitorBar.app` 拖入「应用程序（`/Applications`）」文件夹；
+3. 因为本开源包未做 Apple 付费公证，首次打开前在终端执行一行解除 macOS 下载隔离命令，之后直接双击启动即可：
+
+```bash
+xattr -cr "/Applications/Agent MonitorBar.app"
+```
+
+### 方式二：从源码一键编译安装（Apple Silicon & Intel Mac）
+
 ### 环境要求与兼容版本
 
 - **macOS 13.0+**（Apple Silicon / Intel 均可）
